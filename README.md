@@ -39,24 +39,6 @@ backend/
 - routes/
 - server.js
 
-# Instrucciones de Uso
-
-## Variables de entorno
-
-Crear .env con:
-
-PORT=5001
-MONGO_URI=tu_uri_de_mongodb_atlas
-NODE_ENV=development
-JWT_SECRET=tu_jwt
-
-## Instalación
-
-1. npm install
-2. npm run server
-
-Servidor local: http://localhost:5001
-
 ## Endpoints
 
 ### Servicios
