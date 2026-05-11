@@ -2,7 +2,9 @@ const asyncHandler = require("express-async-handler");
 const Servicio = require("../models/serviciosModel");
 
 const getServicios = asyncHandler(async (req, res) => {
-  const servicios = await Servicio.find({});
+  const servicios = await Servicio.find({ activo: { $ne: false } }).sort({
+    createdAt: 1,
+  });
   res.status(200).json(servicios);
 });
 
@@ -30,6 +32,7 @@ const createServicio = asyncHandler(async (req, res) => {
     descripcion,
     categoria,
     precioDesde,
+    imagenUrl: req.body.imagenUrl,
     activo: req.body.activo,
   });
 
@@ -54,6 +57,7 @@ const updateServicio = asyncHandler(async (req, res) => {
     req.body,
     {
       new: true,
+      runValidators: true,
     },
   );
 

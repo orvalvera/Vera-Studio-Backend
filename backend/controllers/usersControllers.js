@@ -11,7 +11,8 @@ const login = asyncHandler(async (req, res) => {
     throw new Error("Faltan credenciales por ingresar");
   }
 
-  const user = await User.findOne({ email });
+  const cleanEmail = email.trim().toLowerCase();
+  const user = await User.findOne({ email: cleanEmail });
 
   if (user && (await bcrypt.compare(password, user.password))) {
     res.status(200).json({
@@ -35,7 +36,8 @@ const register = asyncHandler(async (req, res) => {
     throw new Error("Faltan datos por ingresar");
   }
 
-  const userExiste = await User.findOne({ email });
+  const cleanEmail = email.trim().toLowerCase();
+  const userExiste = await User.findOne({ email: cleanEmail });
 
   if (userExiste) {
     res.status(400);
@@ -46,8 +48,8 @@ const register = asyncHandler(async (req, res) => {
   const hashedPassword = await bcrypt.hash(password, salt);
 
   const user = await User.create({
-    nombre,
-    email,
+    nombre: nombre.trim(),
+    email: cleanEmail,
     password: hashedPassword,
   });
 

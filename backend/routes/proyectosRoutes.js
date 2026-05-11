@@ -3,18 +3,25 @@ const router = express.Router();
 
 const {
   getProyectos,
+  getProyectosPublicos,
+  getMisProyectos,
   getProyectoById,
   createProyecto,
   updateProyecto,
   deleteProyecto,
 } = require("../controllers/proyectosControllers");
-const { protect } = require("../middleware/authMiddleware");
+const { protect, admin } = require("../middleware/authMiddleware");
 
-router.route("/").get(getProyectos).post(protect, createProyecto);
+router
+  .route("/")
+  .get(protect, admin, getProyectos)
+  .post(protect, admin, createProyecto);
+router.get("/publicos", getProyectosPublicos);
+router.get("/mis-proyectos", protect, getMisProyectos);
 router
   .route("/:id")
-  .get(getProyectoById)
-  .put(protect, updateProyecto)
-  .delete(protect, deleteProyecto);
+  .get(protect, getProyectoById)
+  .put(protect, admin, updateProyecto)
+  .delete(protect, admin, deleteProyecto);
 
 module.exports = router;

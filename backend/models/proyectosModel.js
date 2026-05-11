@@ -16,7 +16,35 @@ const proyectosSchema = mongoose.Schema(
     },
     cliente: {
       type: String,
-      default: "Cliente anonimo",
+      default: "Cliente anónimo",
+    },
+    clienteEmail: {
+      type: String,
+      default: "",
+      lowercase: true,
+      trim: true,
+    },
+    estado: {
+      type: String,
+      enum: [
+        "planeacion",
+        "diseno",
+        "desarrollo",
+        "revision",
+        "lanzado",
+        "pausado",
+      ],
+      default: "planeacion",
+    },
+    avance: {
+      type: Number,
+      min: 0,
+      max: 100,
+      default: 0,
+    },
+    fechaEntrega: {
+      type: String,
+      default: "Por definir",
     },
     resultado: {
       type: String,
@@ -26,7 +54,7 @@ const proyectosSchema = mongoose.Schema(
       type: String,
       default: "",
     },
-    destacado: {
+    publico: {
       type: Boolean,
       default: false,
     },

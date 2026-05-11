@@ -27,6 +27,16 @@ const protect = async (req, res, next) => {
   }
 };
 
+const admin = (req, res, next) => {
+  if (req.user && req.user.esAdmin) {
+    next();
+  } else {
+    res.status(403);
+    throw new Error("Acceso solo para administradores");
+  }
+};
+
 module.exports = {
   protect,
+  admin,
 };

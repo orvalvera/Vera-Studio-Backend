@@ -9,6 +9,8 @@ const solicitudesSchema = mongoose.Schema(
     email: {
       type: String,
       required: [true, "Por favor ingrese su correo"],
+      lowercase: true,
+      trim: true,
     },
     empresa: {
       type: String,

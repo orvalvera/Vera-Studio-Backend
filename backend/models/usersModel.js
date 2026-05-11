@@ -9,6 +9,8 @@ const userSchema = mongoose.Schema({
     type: String,
     required: [true, "Por favor ingrese su email"],
     unique: true,
+    lowercase: true,
+    trim: true,
   },
   password: {
     type: String,

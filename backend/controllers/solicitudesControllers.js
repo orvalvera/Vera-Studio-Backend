@@ -2,7 +2,7 @@ const asyncHandler = require("express-async-handler");
 const Solicitud = require("../models/solicitudesModel");
 
 const getSolicitudes = asyncHandler(async (req, res) => {
-  const solicitudes = await Solicitud.find({});
+  const solicitudes = await Solicitud.find({}).sort({ createdAt: -1 });
   res.status(200).json(solicitudes);
 });
 
@@ -26,8 +26,8 @@ const createSolicitud = asyncHandler(async (req, res) => {
   }
 
   const solicitud = await Solicitud.create({
-    nombre,
-    email,
+    nombre: nombre.trim(),
+    email: email.trim().toLowerCase(),
     empresa: req.body.empresa,
     servicioInteres,
     presupuesto: req.body.presupuesto,
@@ -56,6 +56,7 @@ const updateSolicitud = asyncHandler(async (req, res) => {
     req.body,
     {
       new: true,
+      runValidators: true,
     },
   );
 

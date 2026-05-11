@@ -18,6 +18,10 @@ const serviciosSchema = mongoose.Schema(
       type: Number,
       required: [true, "Por favor ingrese el precio base del servicio"],
     },
+    imagenUrl: {
+      type: String,
+      default: "",
+    },
     activo: {
       type: Boolean,
       default: true,

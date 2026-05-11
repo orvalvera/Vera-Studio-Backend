@@ -8,13 +8,13 @@ const {
   updateSolicitud,
   deleteSolicitud,
 } = require("../controllers/solicitudesControllers");
-const { protect } = require("../middleware/authMiddleware");
+const { protect, admin } = require("../middleware/authMiddleware");
 
-router.route("/").get(protect, getSolicitudes).post(createSolicitud);
+router.route("/").get(protect, admin, getSolicitudes).post(createSolicitud);
 router
   .route("/:id")
-  .get(protect, getSolicitudById)
-  .put(protect, updateSolicitud)
-  .delete(protect, deleteSolicitud);
+  .get(protect, admin, getSolicitudById)
+  .put(protect, admin, updateSolicitud)
+  .delete(protect, admin, deleteSolicitud);
 
 module.exports = router;

@@ -2,7 +2,21 @@ const asyncHandler = require("express-async-handler");
 const Proyecto = require("../models/proyectosModel");
 
 const getProyectos = asyncHandler(async (req, res) => {
-  const proyectos = await Proyecto.find({});
+  const proyectos = await Proyecto.find({}).sort({ updatedAt: -1 });
+  res.status(200).json(proyectos);
+});
+
+const getProyectosPublicos = asyncHandler(async (req, res) => {
+  const proyectos = await Proyecto.find({ publico: true }).sort({
+    createdAt: -1,
+  });
+  res.status(200).json(proyectos);
+});
+
+const getMisProyectos = asyncHandler(async (req, res) => {
+  const filtro = req.user.esAdmin ? {} : { clienteEmail: req.user.email };
+  const proyectos = await Proyecto.find(filtro).sort({ updatedAt: -1 });
+
   res.status(200).json(proyectos);
 });
 
@@ -12,6 +26,13 @@ const getProyectoById = asyncHandler(async (req, res) => {
   if (!proyecto) {
     res.status(404);
     throw new Error("No se encontró ese proyecto");
+  }
+
+  const esCliente = proyecto.clienteEmail === req.user.email;
+
+  if (!req.user.esAdmin && !esCliente) {
+    res.status(403);
+    throw new Error("No tienes permiso para ver este proyecto");
   }
 
   res.status(200).json(proyecto);
@@ -30,9 +51,13 @@ const createProyecto = asyncHandler(async (req, res) => {
     tipo,
     descripcion,
     cliente: req.body.cliente,
+    clienteEmail: req.body.clienteEmail,
+    estado: req.body.estado,
+    avance: req.body.avance,
+    fechaEntrega: req.body.fechaEntrega,
     resultado: req.body.resultado,
     imagenUrl: req.body.imagenUrl,
-    destacado: req.body.destacado,
+    publico: req.body.publico,
   });
 
   if (proyecto) {
@@ -56,6 +81,7 @@ const updateProyecto = asyncHandler(async (req, res) => {
     req.body,
     {
       new: true,
+      runValidators: true,
     },
   );
 
@@ -77,6 +103,8 @@ const deleteProyecto = asyncHandler(async (req, res) => {
 
 module.exports = {
   getProyectos,
+  getProyectosPublicos,
+  getMisProyectos,
   getProyectoById,
   createProyecto,
   updateProyecto,
